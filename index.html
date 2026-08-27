@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBMS Study Hub | Chapter 3: Introduction to SQL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">DB</div>
+      <div>
+        <div class="brand-title">DBMS Study Hub</div>
+        <div class="brand-subtitle">Chapter 3 • Introduction to SQL</div>
+        <div class="student-details">URK24CS1242 - SHIVANI S S</div>
+      </div>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <button class="nav-link active" data-section="home">HOME</button>
+      <button class="nav-link" data-section="definitions">DEFINITIONS</button>
+      <button class="nav-link" data-section="tips">EXAM TIPS</button>
+      <button class="nav-link" data-section="diagrams">DIAGRAMS</button>
+      <button class="nav-link" data-section="quiz">QUIZ</button>
+      <button class="nav-link" data-section="summary">SUMMARY</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page-section active">
+      <div class="hero">
+        <div class="hero-badge">CHAPTER 3</div>
+        <h1>Introduction to SQL</h1>
+        <p class="hero-text">
+          Learn SQL from its data-definition features and basic query structure
+          to set operations, null values, aggregate functions, nested subqueries,
+          and database modification.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-btn" onclick="showSection('definitions')">Start Learning →</button>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <span class="eyebrow">LEARNING PATH</span>
+        <h2>What you will study</h2>
+        <p>Follow the same chapter flow from the source material.</p>
+      </div>
+
+      <div class="topic-grid">
+        <article class="topic-card"><span>01</span><h3>SQL Parts</h3><p>DML, integrity, views, transactions, embedded/dynamic SQL and authorization.</p></article>
+        <article class="topic-card"><span>02</span><h3>SQL Data Definition</h3><p>Domain types, CREATE TABLE and integrity constraints.</p></article>
+        <article class="topic-card"><span>03</span><h3>Basic Queries</h3><p>SELECT, FROM, WHERE, DISTINCT, aliases, expressions and joins.</p></article>
+        <article class="topic-card"><span>04</span><h3>Additional Operations</h3><p>String matching, ordering, BETWEEN and tuple comparison.</p></article>
+        <article class="topic-card"><span>05</span><h3>Set & Null Operations</h3><p>UNION, INTERSECT, EXCEPT and the behavior of NULL and UNKNOWN.</p></article>
+        <article class="topic-card"><span>06</span><h3>Aggregation</h3><p>AVG, MIN, MAX, SUM, COUNT, GROUP BY and HAVING.</p></article>
+        <article class="topic-card"><span>07</span><h3>Nested Subqueries</h3><p>IN, SOME, ALL, EXISTS, NOT EXISTS, UNIQUE, FROM/ WITH and scalar subqueries.</p></article>
+        <article class="topic-card"><span>08</span><h3>Database Modification</h3><p>DELETE, INSERT, UPDATE, CASE and scalar-subquery updates.</p></article>
+      </div>
+
+   </section>
+
+    <section id="definitions" class="page-section">
+      <div class="section-heading">
+        <span class="eyebrow">COMPLETE CONCEPT NOTES</span>
+        <h2>Definitions & Core Concepts</h2>
+        
+      </div>
+
+
+      <div class="definition-group">
+        <h3>1. Overview of the SQL Query Language</h3>
+        <div class="definition-grid">
+          <article class="definition-card"><h4>SQL</h4><p><b>Definition:</b> SQL is the query language used in the chapter for defining relations, querying information, and modifying database contents.</p><p><b>Explanation:</b> The chapter shows SQL as a language containing data-definition, querying, authorization, transaction-control and other facilities.</p></article>
+          <article class="definition-card"><h4>DML</h4><p><b>Definition:</b> DML provides the ability to query information from the database and to insert tuples into, delete tuples from, and modify tuples in the database.</p><p><b>Important:</b> INSERT, DELETE and UPDATE are the modification operations illustrated later in the chapter.</p></article>
+          <article class="definition-card"><h4>Integrity</h4><p><b>Definition:</b> The DDL includes commands for specifying integrity constraints.</p><p><b>Explanation:</b> SQL prevents an update that violates an integrity constraint.</p></article>
+          <article class="definition-card"><h4>View Definition</h4><p><b>Definition:</b> The DDL includes commands for defining views.</p></article>
+          <article class="definition-card"><h4>Transaction Control</h4><p><b>Definition:</b> Transaction control includes commands for specifying the beginning and ending of transactions.</p></article>
+          <article class="definition-card"><h4>Embedded SQL & Dynamic SQL</h4><p><b>Definition:</b> They define how SQL statements can be embedded within general-purpose programming languages.</p></article>
+          <article class="definition-card"><h4>Authorization</h4><p><b>Definition:</b> Authorization includes commands for specifying access rights to relations and views.</p></article>
+        </div>
+      </div>
+
+      <div class="definition-group">
+        <h3>2. SQL Data Definition Language (DDL)</h3>
+        <div class="definition-grid">
+          <article class="definition-card"><h4>What DDL Specifies</h4><p>The SQL data-definition language allows the specification of information about relations, including:</p><ul><li>The schema for each relation.</li><li>The type of values associated with each attribute.</li><li>Integrity constraints.</li><li>The set of indices to be maintained for each relation.</li><li>Security and authorization information.</li><li>The physical storage structure of each relation on disk.</li></ul></article>
+          <article class="definition-card"><h4>char(n)</h4><p><b>Definition:</b> Fixed-length character string with user-specified length <code>n</code>.</p></article>
+          <article class="definition-card"><h4>varchar(n)</h4><p><b>Definition:</b> Variable-length character string with user-specified maximum length <code>n</code>.</p></article>
+          <article class="definition-card"><h4>int / smallint</h4><p><b>int:</b> Integer, a finite subset of the integers that is machine-dependent.</p><p><b>smallint:</b> Small integer, a machine-dependent subset of the integer domain type.</p></article>
+          <article class="definition-card"><h4>numeric(p,d)</h4><p><b>Definition:</b> Fixed-point number with precision of <code>p</code> digits and <code>d</code> digits to the right of the decimal point.</p><div class="syntax-box">numeric(3,1)</div><p>allows <b>44.5</b> to be stored exactly, but not <b>444.5</b> or <b>0.32</b>.</p></article>
+          <article class="definition-card"><h4>real / double precision</h4><p>Floating-point and double-precision floating-point numbers with machine-dependent precision.</p></article>
+          <article class="definition-card"><h4>float(n)</h4><p>Floating-point number with user-specified precision of at least <code>n</code> digits.</p></article>
+        </div>
+        <div class="code-card"><div class="code-title">CREATE TABLE construct</div><pre><code>create table r
+(
+  A1 D1,
+  A2 D2,
+  ...,
+  An Dn,
+  integrity-constraint1,
+  ...,
+  integrity-constraintk
+)</code></pre><p><b>r</b> = relation name • <b>Ai</b> = attribute name • <b>Di</b> = data type/domain of Ai</p></div>
+        <div class="code-card"><div class="code-title">Example from the chapter</div><pre><code>create table instructor (
+  ID char(5),
+  name varchar(20),
+  dept_name varchar(20),
+  salary numeric(8,2)
+)</code></pre></div>
+      </div>
+
+      <div class="definition-group">
+        <h3>3. Integrity Constraints in CREATE TABLE</h3>
+        <div class="definition-grid">
+          <article class="definition-card"><h4>Primary Key</h4><p><b>Syntax:</b></p><div class="syntax-box">primary key (A1, ..., An)</div><p>It identifies the key attributes specified for the relation in the CREATE TABLE definition.</p></article>
+          <article class="definition-card"><h4>Foreign Key</h4><p><b>Syntax:</b></p><div class="syntax-box">foreign key (Am, ..., An) references r</div><p>It specifies a reference from the listed attributes to a referenced relation.</p></article>
+          <article class="definition-card"><h4>NOT NULL</h4><p><b>Definition:</b> The <code>not null</code> constraint prevents the attribute from having a null value in the table definition.</p></article>
+          <article class="definition-card"><h4>Constraint Enforcement</h4><p>SQL prevents any update to the database that violates an integrity constraint.</p></article>
+        </div>
+        <div class="code-card"><div class="code-title">Constraint example</div><pre><code>create table instructor (
+  ID char(5),
+  name varchar(20) not null,
+  dept_name varchar(20),
+  salary numeric(8,2),
+  primary key (ID),
+  foreign key (dept_name) references department
+);</code></pre></div>
+        <div class="code-card"><div class="code-title">Other relation definitions shown</div><pre><code>create table student (
+  ID varchar(5),
+  name varchar(20) not null,
+  dept_name varchar(20),
+  tot_cred numeric(3,0),
+  primary key (ID),
+  foreign key (dept_name) references department
+);
+
+create table takes (
+  ID varchar(5),
+  course_id varchar(8),
+  sec_id varchar(8),
+  semester varchar(6),
+  year numeric(4,0),
+  grade varchar(2),
+  primary key (ID, course_id, sec_id, semester, year),
+  foreign key (ID) references student,
+  foreign key (course_id, sec_id, semester, year) references section
+);
+
+create table course (
+  course_id varchar(8),
+  title varchar(50),
+  dept_name varchar(20),
+  credits numeric(2,0),
+  primary key (course_id),
+  foreign key (dept_name) references department
+);</code></pre></div>
+      </div>
+
+      <div class="definition-group">
+        <h3>4. Updates to Tables</h3>
+        <div class="operation-grid">
+          <article class="mini-card"><h4>INSERT</h4><pre><code>insert into instructor
+values ('10211', 'Smith', 'Biology', 66000);</code></pre><p>Adds a tuple to a relation.</p></article>
+          <article class="mini-card"><h4>DELETE</h4><pre><code>delete from student;</code></pre><p>Removes all tuples from the student relation when no WHERE condition is supplied.</p></article>
+          <article class="mini-card"><h4>DROP TABLE</h4><pre><code>drop table r;</code></pre><p>Drops relation <code>r</code>.</p></article>
+          <article class="mini-card"><h4>ALTER TABLE ADD</h4><pre><code>alter table r add A D;</code></pre><p>Adds attribute <code>A</code> with domain <code>D</code>. Existing tuples receive null for the new attribute.</p></article>
+          <article class="mini-card"><h4>ALTER TABLE DROP</h4><pre><code>alter table r drop A;</code></pre><p>Drops attribute <code>A</code>. The source notes that dropping attributes is not supported by many databases.</p></article>
+        </div>
+      </div>
+
+      <div class="definition-group">
+        <h3>5. Basic Query Structure</h3>
+        <div class="formula-card">
+          <div class="formula-label">Typical SQL query</div>
+          <div class="formula">SELECT A₁, A₂, ..., Aₙ FROM r₁, r₂, ..., rₘ WHERE P</div>
+          <div class="formula-notes"><span><b>Ai</b> = attribute</span><span><b>Ri</b> = relation</span><span><b>P</b> = predicate</span></div>
+        </div>
+        <div class="definition-grid">
+          <article class="definition-card"><h4>SELECT Clause</h4><p>Lists the attributes desired in the result of a query. The source connects it to the projection operation of relational algebra.</p><pre><code>select name
+from instructor;</code></pre></article>
+          <article class="definition-card"><h4>DISTINCT</h4><p>SQL allows duplicates in relations and query results. Put <code>distinct</code> after SELECT to eliminate duplicates.</p><pre><code>select distinct dept_name
+from instructor;</code></pre></article>
+          <article class="definition-card"><h4>ALL</h4><p>The keyword <code>all</code> specifies that duplicates should not be removed.</p><pre><code>select all dept_name
+from instructor;</code></pre></article>
+          <article class="definition-card"><h4>Asterisk (*)</h4><p>An asterisk in the SELECT clause denotes all attributes.</p><pre><code>select *
+from instructor;</code></pre></article>
+          <article class="definition-card"><h4>Literal in SELECT</h4><p>A literal can be selected without a FROM clause, producing one column and one row.</p><pre><code>select '437' as FOO;</code></pre></article>
+          <article class="definition-card"><h4>Arithmetic Expressions</h4><p>The SELECT clause can contain arithmetic expressions using <code>+</code>, <code>-</code>, <code>*</code> and <code>/</code> on constants or tuple attributes.</p><pre><code>select ID, name, salary/12 as monthly_salary
+from instructor;</code></pre></article>
+          <article class="definition-card"><h4>WHERE Clause</h4><p>Specifies conditions that the result must satisfy. It corresponds to the selection predicate of relational algebra.</p><pre><code>select name
+from instructor
+where dept_name = 'Comp. Sci.'
+  and salary &gt; 70000;</code></pre></article>
+          <article class="definition-card"><h4>Logical Connectives</h4><p>SQL allows <code>and</code>, <code>or</code> and <code>not</code>. Comparison operators include <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>=</code> and <code>&lt;&gt;</code>.</p></article>
+          <article class="definition-card"><h4>FROM Clause</h4><p>Lists the relations involved in the query. The source relates it to the Cartesian product operation of relational algebra.</p><pre><code>select *
+from instructor, teaches;</code></pre><p>A Cartesian product can be combined with a WHERE condition to form useful queries.</p></article>
+          <article class="definition-card"><h4>Result of an SQL Query</h4><p>The result of an SQL query is a relation.</p></article>
+        </div>
+        <div class="code-card"><div class="code-title">Join-style query example</div><pre><code>select name, course_id
+from instructor, teaches
+where instructor.ID = teaches.ID;
+
+select name, course_id
+from instructor, teaches
+where instructor.ID = teaches.ID
+  and instructor.dept_name = 'Art';</code></pre></div>
+      </div>
+
+      <div class="definition-group">
+        <h3>6. Rename Operation & Self Join</h3>
+        <div class="definition-grid">
+          <article class="definition-card"><h4>AS Clause / Renaming</h4><p>SQL allows renaming relations and attributes using the <code>as</code> clause.</p><div class="syntax-box">old-name as new-name</div><p>The keyword <code>as</code> is optional for relation aliases: <code>instructor as T</code> is equivalent to <code>instructor T</code>.</p></article>
+          <article class="definition-card"><h4>Self Join</h4><p>A self join uses the same relation more than once with different correlation names. The chapter's example uses an <code>emp-super</code> relation to find the supervisor of “Bob”, the supervisor's supervisor, and asks whether all direct and indirect supervisors can be found.</p></article>
+        </div>
+        <div class="code-card"><div class="code-title">Rename example</div><pre><code>select distinct T.name
+from instructor as T, instructor as S
+where T.salary &gt; S.salary
+  and S.dept_name = 'Comp. Sci.';</code></pre></div>
+      </div>
+
+      <div class="definition-group">
+        <h3>7. String Operations</h3>
+        <div class="definition-grid">
+          <article class="definition-card"><h4>LIKE</h4><p><b>Definition:</b> SQL's string-matching operator for comparisons on character strings.</p><p><b>%</b> matches any substring.</p><p><b>_</b> matches any character.</p><pre><code>select name
+from instructor
+where name like '%dar%';</code></pre></article>
+          <article class="definition-card"><h4>ESCAPE</h4><p>Used when a pattern needs to match a character such as <code>%</code> literally.</p><pre><code>like '100 \%' escape '\'</code></pre></article>
+          <article class="definition-card"><h4>Pattern Examples</h4><ul><li><code>'Intro%'</code> matches strings beginning with “Intro”.</li><li><code>'%Comp%'</code> matches strings containing “Comp”.</li><li><code>'___'</code> matches exactly three characters.</li><li><code>'___%'</code> matches strings of at least three characters.</li></ul></article>
+          <article class="definition-card"><h4>Other String Operations</h4><p>The source mentions concatenation using <code>||</code>, converting upper/lower case, finding string length and extracting substrings.</p></article>
+        </div>
+        <div class="important-box"><strong>Important:</strong> The chapter notes that patterns are case sensitive.</div>
+      </div>
+
+      <div class="definition-group">
+        <h3>8. Ordering, BETWEEN & Tuple Comparison</h3>
+        <div class="definition-grid">
+          <article class="definition-card"><h4>ORDER BY</h4><p>Controls the display order of tuples.</p><pre><code>select distinct name
+from instructor
+order by name;</code></pre><p><code>asc</code> means ascending and is the default; <code>desc</code> means descending. Multiple attributes can be used.</p><pre><code>order by dept_name, name</code></pre></article>
+          <article class="definition-card"><h4>BETWEEN</h4><p>Compares a value against an inclusive range.</p><pre><code>where salary between 90000 and 100000</code></pre><p>The source describes this as ≥ 90,000 and ≤ 100,000.</p></article>
+          <article class="definition-card"><h4>Tuple Comparison</h4><p>SQL can compare tuples in predicates.</p><pre><code>where (instructor.ID, dept_name)
+      = (teaches.ID, 'Biology');</code></pre></article>
+        </div>
+      </div>
+
+      <div class="definition-group">
+        <h3>9. Set Operations</h3>
+        <div class="set-grid">
+          <article class="set-card union"><h4>UNION</h4><p>Combines the results of the two queries and, in the form shown by the chapter, automatically eliminates duplicates.</p><pre><code>(select course_id from section
+ where sem = 'Fall' and year = 2017)
+union
+(select course_id from section
+ where sem = 'Spring' and year = 2018)</code></pre></article>
+          <article class="set-card intersect"><h4>INTERSECT</h4><p>Returns courses present in both query results.</p><pre><code>(select course_id from section
+ where sem = 'Fall' and year = 2017)
+intersect
+(select course_id from section
+ where sem = 'Spring' and year = 2018)</code></pre></article>
+          <article class="set-card except"><h4>EXCEPT</h4><p>Returns courses in the first result but not in the second.</p><pre><code>(select course_id from section
+ where sem = 'Fall' and year = 2017)
+except
+(select course_id from section
+ where sem = 'Spring' and year = 2018)</code></pre></article>
+        </div>
+        <div class="definition-grid">
+          <article class="definition-card"><h4>Duplicate Handling</h4><p><code>UNION</code>, <code>INTERSECT</code> and <code>EXCEPT</code> automatically eliminate duplicates. To retain duplicates, use <code>UNION ALL</code>, <code>INTERSECT ALL</code> or <code>EXCEPT ALL</code>.</p></article>
+        </div>
+      </div>
+
+      <div class="definition-group">
+        <h3>10. NULL Values</h3>
+        <div class="definition-grid">
+          <article class="definition-card"><h4>NULL</h4><p>A tuple can have a null value for some attributes. The source states that <b>null</b> signifies an unknown value or that a value does not exist.</p></article>
+          <article class="definition-card"><h4>Arithmetic with NULL</h4><p>The result of any arithmetic expression involving null is null.</p><pre><code>5 + null  →  null</code></pre></article>
+          <article class="definition-card"><h4>IS NULL / IS NOT NULL</h4><pre><code>select name
+from instructor
+where salary is null;</code></pre><p><code>is null</code> checks for null; <code>is not null</code> succeeds when the value is not null.</p></article>
+          <article class="definition-card"><h4>UNKNOWN</h4><p>SQL treats a comparison involving null as unknown, except for <code>is null</code> and <code>is not null</code>.</p><p>Examples: <code>5 &lt; null</code>, <code>null &lt;&gt; null</code>, <code>null = null</code>.</p></article>
+          <article class="definition-card"><h4>Boolean Logic with UNKNOWN</h4><ul><li><code>true AND unknown = unknown</code></li><li><code>false AND unknown = false</code></li><li><code>unknown AND unknown = unknown</code></li><li><code>unknown OR true = true</code></li><li><code>unknown OR false = unknown</code></li><li><code>unknown OR unknown = unknown</code></li></ul><p>The WHERE predicate is treated as false if it evaluates to unknown.</p></article>
+        </div>
+      </div>
+
+      <div class="definition-group">
+        <h3>11. Aggregate Functions</h3>
+        <div class="aggregate-grid">
+          <div><span>AVG</span><p>Average value</p></div>
+          <div><span>MIN</span><p>Minimum value</p></div>
+          <div><span>MAX</span><p>Maximum value</p></div>
+          <div><span>SUM</span><p>Sum of values</p></div>
+          <div><span>COUNT</span><p>Number of values</p></div>
+        </div>
+        <div class="definition-grid">
+          <article class="definition-card"><h4>Aggregate Function</h4><p>These functions operate on the multiset of values of a column of a relation and return a value.</p></article>
+          <article class="definition-card"><h4>AVG Example</h4><pre><code>select avg(salary)
+from instructor
+where dept_name = 'Comp. Sci.';</code></pre></article>
+          <article class="definition-card"><h4>COUNT(DISTINCT)</h4><pre><code>select count(distinct ID)
+from teaches
+where semester = 'Spring' and year = 2018;</code></pre></article>
+          <article class="definition-card"><h4>COUNT(*)</h4><pre><code>select count(*)
+from course;</code></pre><p>Counts the tuples in the course relation.</p></article>
+        </div>
+      </div>
+
+      <div class="definition-group">
+        <h3>12. GROUP BY & HAVING</h3>
+        <div class="definition-grid">
+          <article class="definition-card"><h4>GROUP BY</h4><p>Forms groups based on the listed attributes so aggregate functions can be computed for each group.</p><pre><code>select dept_name, avg(salary) as avg_salary
+from instructor
+group by dept_name;</code></pre></article>
+          <article class="definition-card"><h4>GROUP BY Rule</h4><p>Attributes in the SELECT clause that are outside aggregate functions must appear in the GROUP BY list.</p><div class="warning-box">Example of an erroneous query: selecting <code>dept_name, ID, avg(salary)</code> while grouping only by <code>dept_name</code>.</div></article>
+          <article class="definition-card"><h4>HAVING</h4><p>Predicates in HAVING are applied <b>after</b> groups are formed, whereas WHERE predicates are applied <b>before</b> forming groups.</p><pre><code>select dept_name, avg(salary) as avg_salary
+from instructor
+group by dept_name
+having avg(salary) &gt; 42000;</code></pre></article>
+        </div>
+      </div>
+
+      <div class="definition-group">
+        <h3>13. Nested Subqueries</h3>
+        <div class="definition-grid">
+          <article class="definition-card"><h4>Subquery</h4><p>A subquery is a SELECT-FROM-WHERE expression nested within another query.</p></article>
+          <article class="definition-card"><h4>Subquery Positions</h4><ul><li>In the FROM clause, a relation can be replaced by a valid subquery.</li><li>In the WHERE clause, a predicate can contain an attribute compared with a subquery.</li><li>In the SELECT clause, a subquery can be used when it generates a single value.</li></ul></article>
+          <article class="definition-card"><h4>Set Membership: IN</h4><p>Tests whether a value belongs to the result of a subquery.</p><pre><code>select distinct course_id
+from section
+where semester = 'Fall' and year = 2017
+  and course_id in (
+    select course_id
+    from section
+    where semester = 'Spring' and year = 2018
+  );</code></pre></article>
+          <article class="definition-card"><h4>NOT IN</h4><p>Tests that a value is not in the result of a subquery.</p><pre><code>course_id not in (subquery)</code></pre></article>
+          <article class="definition-card"><h4>SOME</h4><p><code>F &lt;comp&gt; some r</code> is true when there exists at least one tuple in <code>r</code> for which the comparison is true.</p><p>Possible comparison operators shown: <code>&lt;, ≤, &gt;, =, ≠</code>.</p><p>The source notes <code>= some</code> is equivalent to <code>in</code>, while <code>≠ some</code> is equivalent to <code>not in</code>.</p></article>
+          <article class="definition-card"><h4>ALL</h4><p><code>F &lt;comp&gt; all r</code> is true when the comparison is true for every tuple in <code>r</code>.</p><p>The source notes <code>≠ all</code> is equivalent to <code>not in</code>, while <code>= all</code> is equivalent to <code>in</code> in the shown treatment.</p></article>
+          <article class="definition-card"><h4>EXISTS</h4><p><code>exists</code> returns true if the argument subquery is nonempty.</p><div class="syntax-box">exists r ⇔ r ≠ ∅</div></article>
+          <article class="definition-card"><h4>NOT EXISTS</h4><p><code>not exists</code> returns true when the argument subquery is empty.</p><div class="syntax-box">not exists r ⇔ r = ∅</div></article>
+          <article class="definition-card"><h4>Correlation Name</h4><p>The source's EXISTS example uses <code>S</code> as the correlation name in the outer query.</p></article>
+          <article class="definition-card"><h4>Correlated Subquery</h4><p>The source identifies the inner query in that EXISTS example as a correlated subquery because it refers to the outer query's relation variable.</p></article>
+          <article class="definition-card"><h4>UNIQUE</h4><p>Tests whether a subquery has duplicate tuples. It evaluates to true if the subquery contains no duplicates.</p></article>
+          <article class="definition-card"><h4>Subquery in FROM</h4><p>A subquery expression can be used in the FROM clause and can then be queried as a derived relation.</p></article>
+          <article class="definition-card"><h4>WITH Clause</h4><p>Defines a temporary relation whose definition is available only to the query in which the WITH clause occurs.</p></article>
+          <article class="definition-card"><h4>Scalar Subquery</h4><p>A scalar subquery is used where a single value is expected. The source notes a runtime error if the subquery returns more than one result tuple.</p></article>
+        </div>
+
+        <div class="code-card"><div class="code-title">SOME example</div><pre><code>select name
+from instructor
+where salary &gt; some (
+  select salary
+  from instructor
+  where dept_name = 'Biology'
+);</code></pre></div>
+
+        <div class="code-card"><div class="code-title">ALL example</div><pre><code>select name
+from instructor
+where salary &gt; all (
+  select salary
+  from instructor
+  where dept_name = 'Biology'
+);</code></pre></div>
+
+        <div class="code-card"><div class="code-title">EXISTS example</div><pre><code>select course_id
+from section as S
+where semester = 'Fall' and year = 2017
+  and exists (
+    select *
+    from section as T
+    where semester = 'Spring' and year = 2018
+      and S.course_id = T.course_id
+  );</code></pre></div>
+
+        <div class="code-card"><div class="code-title">NOT EXISTS + EXCEPT example</div><pre><code>select distinct S.ID, S.name
+from student as S
+where not exists (
+  (select course_id
+   from course
+   where dept_name = 'Biology')
+  except
+  (select T.course_id
+   from takes as T
+   where S.ID = T.ID)
+);</code></pre></div>
+
+        <div class="code-card"><div class="code-title">Subquery in FROM</div><pre><code>select dept_name, avg_salary
+from (
+  select dept_name, avg(salary) as avg_salary
+  from instructor
+  group by dept_name
+)
+where avg_salary &gt; 42000;</code></pre></div>
+
+        <div class="code-card"><div class="code-title">WITH clause</div><pre><code>with max_budget (value) as (
+  select max(budget)
+  from department
+)
+select department.name
+from department, max_budget
+where department.budget = max_budget.value;</code></pre></div>
+
+        <div class="code-card"><div class="code-title">Scalar subquery</div><pre><code>select dept_name,
+  (select count(*)
+   from instructor
+   where department.dept_name = instructor.dept_name)
+  as num_instructors
+from department;</code></pre></div>
+      </div>
+
+      <div class="definition-group">
+        <h3>14. Modification of the Database</h3>
+        <div class="definition-grid">
+          <article class="definition-card"><h4>Three Modification Types</h4><ul><li>Deletion of tuples from a relation.</li><li>Insertion of new tuples into a relation.</li><li>Updating values in some tuples in a relation.</li></ul></article>
+          <article class="definition-card"><h4>DELETE</h4><p>Deletes tuples that satisfy the specified condition.</p><pre><code>delete from instructor;
+
+delete from instructor
+where dept_name = 'Finance';</code></pre></article>
+          <article class="definition-card"><h4>DELETE with Subquery</h4><pre><code>delete from instructor
+where dept_name in (
+  select dept_name
+  from department
+  where building = 'Watson'
+);</code></pre></article>
+          <article class="definition-card"><h4>DELETE with AVG</h4><p>The source explains that SQL first computes the average salary and identifies tuples to delete, then deletes those tuples without recomputing the average.</p><pre><code>delete from instructor
+where salary &lt; (
+  select avg(salary)
+  from instructor
+);</code></pre></article>
+          <article class="definition-card"><h4>INSERT VALUES</h4><pre><code>insert into course
+values ('CS-437', 'Database Systems',
+        'Comp. Sci.', 4);</code></pre></article>
+          <article class="definition-card"><h4>INSERT with Column List</h4><pre><code>insert into course
+(course_id, title, dept_name, credits)
+values ('CS-437', 'Database Systems',
+        'Comp. Sci.', 4);</code></pre></article>
+          <article class="definition-card"><h4>INSERT NULL</h4><pre><code>insert into student
+values ('3003', 'Green', 'Finance', null);</code></pre></article>
+          <article class="definition-card"><h4>INSERT ... SELECT</h4><p>Can insert rows produced by a SELECT-FROM-WHERE statement.</p><pre><code>insert into instructor
+select ID, name, dept_name, 18000
+from student
+where dept_name = 'Music'
+  and total_cred &gt; 144;</code></pre><p>The source notes that the SELECT-FROM-WHERE statement is evaluated fully before its results are inserted.</p></article>
+          <article class="definition-card"><h4>UPDATE</h4><p>Changes values in selected tuples.</p><pre><code>update instructor
+set salary = salary * 1.05;</code></pre></article>
+          <article class="definition-card"><h4>Conditional UPDATE</h4><pre><code>update instructor
+set salary = salary * 1.05
+where salary &lt; 70000;</code></pre></article>
+          <article class="definition-card"><h4>UPDATE with Subquery</h4><pre><code>update instructor
+set salary = salary * 1.05
+where salary &lt; (
+  select avg(salary)
+  from instructor
+);</code></pre></article>
+          <article class="definition-card"><h4>CASE Statement</h4><p>Used in the chapter to perform conditional salary updates in one statement.</p><pre><code>update instructor
+set salary =
+  case
+    when salary &lt;= 100000 then salary * 1.05
+    else salary * 1.03
+  end;</code></pre></article>
+          <article class="definition-card"><h4>Scalar Subquery Update</h4><p>The chapter uses a scalar subquery to recompute each student's total credits from courses taken, excluding grades of <code>F</code> and null grades.</p></article>
+        </div>
+        <div class="code-card"><div class="code-title">Recompute tot_cred</div><pre><code>update student S
+set tot_cred = (
+  select sum(credits)
+  from takes, course
+  where takes.course_id = course.course_id
+    and S.ID = takes.ID
+    and takes.grade &lt;&gt; 'F'
+    and takes.grade is not null
+);</code></pre><p>The source notes that this sets <code>tot_creds</code> to null for students who have not taken any course. It then shows a CASE expression that can return 0 instead when the sum is null.</p></div>
+      </div>
+    </section>
+
+    <section id="tips" class="page-section">
+      <div class="section-heading">
+        <span class="eyebrow">EXAM MODE</span>
+        <h2>Exam Tips</h2>
+        <p>Short, practical revision points drawn from the chapter's concepts and examples.</p>
+      </div>
+
+      <div class="marks-grid">
+        <article class="marks-card">
+          <div class="marks-tag">2 MARK</div>
+          <h3>Memorize these definitions</h3>
+          <ul>
+            <li>DDL and its purpose.</li>
+            <li>DML.</li>
+            <li>Primary key, foreign key and NOT NULL.</li>
+            <li>SELECT, FROM and WHERE clauses.</li>
+            <li>NULL and UNKNOWN.</li>
+            <li>Aggregate functions.</li>
+            <li>Subquery, EXISTS and scalar subquery.</li>
+          </ul>
+        </article>
+        <article class="marks-card">
+          <div class="marks-tag">3 MARK</div>
+          <h3>Know the differences</h3>
+          <ul>
+            <li>DISTINCT vs ALL.</li>
+            <li>WHERE vs HAVING.</li>
+            <li>UNION vs INTERSECT vs EXCEPT.</li>
+            <li>IN vs NOT IN.</li>
+            <li>SOME vs ALL.</li>
+            <li>EXISTS vs NOT EXISTS.</li>
+            <li>DELETE, INSERT and UPDATE.</li>
+          </ul>
+        </article>
+        <article class="marks-card">
+          <div class="marks-tag">6/7 MARK</div>
+          <h3>Practice SQL patterns</h3>
+          <ul>
+            <li>CREATE TABLE with constraints.</li>
+            <li>SELECT-FROM-WHERE queries.</li>
+            <li>Aliases and join-style conditions.</li>
+            <li>LIKE patterns and ORDER BY.</li>
+            <li>GROUP BY with aggregate functions.</li>
+            <li>HAVING after grouping.</li>
+            <li>Set operations and nested queries.</li>
+          </ul>
+        </article>
+        <article class="marks-card">
+          <div class="marks-tag">12 MARK</div>
+          <h3>Build complete answers</h3>
+          <ul>
+            <li>Explain SQL data definition with domain types and constraints.</li>
+            <li>Explain basic query structure with SELECT, FROM and WHERE.</li>
+            <li>Explain aggregate functions, GROUP BY and HAVING with examples.</li>
+            <li>Explain nested subqueries and their forms.</li>
+            <li>Explain database modification with DELETE, INSERT and UPDATE.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="tip-board">
+        <h3>⭐ High-value keywords to include</h3>
+        <div class="keyword-list">
+          <span>predicate</span><span>relation</span><span>attribute</span><span>integrity constraint</span>
+          <span>distinct</span><span>Cartesian product</span><span>LIKE</span><span>NULL</span>
+          <span>UNKNOWN</span><span>aggregate</span><span>GROUP BY</span><span>HAVING</span>
+          <span>subquery</span><span>correlated subquery</span><span>EXISTS</span><span>scalar subquery</span>
+          <span>DELETE</span><span>INSERT</span><span>UPDATE</span><span>CASE</span>
+        </div>
+      </div>
+
+      <div class="comparison-table-wrap">
+        <h3>Quick comparison table</h3>
+        <table>
+          <thead><tr><th>Topic</th><th>Remember</th><th>Exam clue</th></tr></thead>
+          <tbody>
+            <tr><td>WHERE</td><td>Filters rows before grouping</td><td>Condition on individual tuples</td></tr>
+            <tr><td>HAVING</td><td>Filters groups after grouping</td><td>Often used with aggregate functions</td></tr>
+            <tr><td>UNION</td><td>Combines results</td><td>Duplicates removed unless ALL</td></tr>
+            <tr><td>INTERSECT</td><td>Common results</td><td>Present in both results</td></tr>
+            <tr><td>EXCEPT</td><td>Difference</td><td>First result minus second</td></tr>
+            <tr><td>IN</td><td>Membership</td><td>Value occurs in subquery result</td></tr>
+            <tr><td>EXISTS</td><td>Nonempty subquery</td><td>True if at least one result exists</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="diagrams" class="page-section">
+      <div class="section-heading">
+        <span class="eyebrow">SOURCE VISUALS</span>
+        <h2>Diagrams & Visual Examples</h2>
+        <p>The uploaded PDF contains table/result visuals rather than a separate diagram-only section. These source visuals are included here for revision.</p>
+      </div>
+
+      <div class="diagram-grid">
+        <article class="diagram-card"><div class="diagram-label">SOURCE VISUAL 01</div><h3>SELECT DISTINCT Result</h3><img src="diagrams/select-distinct-result.png" alt="Source result table for SELECT DISTINCT"><p><b>What it shows:</b> A result table illustrating duplicate removal with DISTINCT.</p><p><b>Exam use:</b> Useful when explaining SELECT, DISTINCT and query results.</p></article>
+        <article class="diagram-card"><div class="diagram-label">SOURCE VISUAL 02</div><h3>WHERE Clause Result</h3><img src="diagrams/where-clause-result.png" alt="Source result table for WHERE clause"><p><b>What it shows:</b> A result visual associated with filtering using a WHERE condition.</p><p><b>Exam use:</b> Supports SELECT-FROM-WHERE explanations.</p></article>
+        <article class="diagram-card"><div class="diagram-label">SOURCE VISUAL 03</div><h3>Join Example Result</h3><img src="diagrams/join-example-result.png" alt="Source result table for join example"><p><b>What it shows:</b> A relation/result example accompanying the instructor-teaches query.</p><p><b>Exam use:</b> Useful for join-style conditions using a common ID.</p></article>
+        <article class="diagram-card"><div class="diagram-label">SOURCE VISUAL 04</div><h3>Self Join Example</h3><img src="diagrams/self-join-example.png" alt="Source self join example"><p><b>What it shows:</b> The emp-super relation used for supervisor questions.</p><p><b>Exam use:</b> Useful for explaining relation aliases and self join.</p></article>
+        <article class="diagram-card"><div class="diagram-label">SOURCE VISUAL 05</div><h3>GROUP BY Result</h3><img src="diagrams/group-by-result-1.png" alt="Source GROUP BY result table"><p><b>What it shows:</b> Source result data associated with average salary by department.</p><p><b>Exam use:</b> Useful with GROUP BY and aggregate-function answers.</p></article>
+        <article class="diagram-card"><div class="diagram-label">SOURCE VISUAL 06</div><h3>Aggregate Output</h3><img src="diagrams/group-by-result-2.png" alt="Source aggregate output table"><p><b>What it shows:</b> Another source visual accompanying the aggregation example.</p><p><b>Exam use:</b> Helps connect grouped input data to aggregate output.</p></article>
+      </div>
+
+      
+    </section>
+
+    <section id="quiz" class="page-section">
+      <div class="section-heading">
+        <span class="eyebrow">CHECK YOUR UNDERSTANDING</span>
+        <h2>Chapter 3 Quiz</h2>
+        <p>10 mixed questions based only on the uploaded chapter.</p>
+      </div>
+      <div class="quiz-shell">
+        <div class="quiz-top">
+          <span id="quizCounter">Question 1 of 10</span>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <span id="quizScore">Score: 0</span>
+        </div>
+        <div id="quizContent"></div>
+        <div class="quiz-actions">
+          <button class="secondary-btn" id="prevBtn">← Previous</button>
+          <button class="primary-btn" id="nextBtn">Next →</button>
+        </div>
+        <div id="quizResult" class="quiz-result hidden"></div>
+      </div>
+    </section>
+
+    <section id="summary" class="page-section">
+      <div class="section-heading">
+        <span class="eyebrow">LAST-MINUTE REVISION</span>
+        <h2>Chapter 3 Summary</h2>
+        <p>Use this section for a quick revision immediately before the exam.</p>
+      </div>
+
+      <div class="summary-grid">
+        <article class="summary-card"><span>01</span><h3>SQL & DDL</h3><p>SQL includes DML, integrity, view definition, transaction control, embedded/dynamic SQL and authorization. DDL specifies relation schemas, domains, constraints, indices, security and storage information.</p></article>
+        <article class="summary-card"><span>02</span><h3>CREATE TABLE</h3><p>Remember relation name, attributes, data types, primary key, foreign key and NOT NULL. Domain types include char, varchar, int, smallint, numeric, real, double precision and float.</p></article>
+        <article class="summary-card"><span>03</span><h3>Basic Query</h3><p>Core form: SELECT attributes FROM relations WHERE predicate. SELECT chooses output attributes, FROM lists relations, WHERE filters the result.</p></article>
+        <article class="summary-card"><span>04</span><h3>Query Tools</h3><p>DISTINCT removes duplicates, ALL retains them, * means all attributes, AS renames, arithmetic expressions can be used, LIKE matches strings, ORDER BY sorts, BETWEEN checks an inclusive range.</p></article>
+        <article class="summary-card"><span>05</span><h3>Set & NULL</h3><p>UNION combines, INTERSECT finds common results, EXCEPT finds the first-minus-second result. NULL represents unknown/nonexistent values; comparisons involving NULL produce UNKNOWN.</p></article>
+        <article class="summary-card"><span>06</span><h3>Aggregation</h3><p>AVG, MIN, MAX, SUM and COUNT operate on column values. GROUP BY forms groups. HAVING filters groups after formation, while WHERE filters before grouping.</p></article>
+        <article class="summary-card"><span>07</span><h3>Subqueries</h3><p>Know IN/NOT IN, SOME, ALL, EXISTS/NOT EXISTS, correlated subqueries, UNIQUE, subqueries in FROM, WITH and scalar subqueries.</p></article>
+        <article class="summary-card"><span>08</span><h3>Modification</h3><p>DELETE removes tuples, INSERT adds tuples and UPDATE changes values. Practice subqueries in modification statements and the CASE statement for conditional updates.</p></article>
+      </div>
+
+      <div class="final-revision">
+        <h3>⚡ 30-second memory chain</h3>
+        <p><b>DEFINE → QUERY → FILTER → SORT → SET → NULL → AGGREGATE → GROUP → SUBQUERY → MODIFY</b></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><b>DBMS Study Hub</b> • Chapter 3: Introduction to SQL</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
